@@ -3,71 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0d0d13">
-  <title>JB3D Studio — Gerador de Catálogo</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#031326">
+  <title>JB3D Studio — Central do Catálogo</title>
+  <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-  <div class="login-screen" id="loginScreen" hidden>
+  <section class="login-screen" id="loginScreen">
     <div class="login-orb"></div>
     <form class="login-card" id="loginForm">
-      <span class="admin-logo">JB</span>
+      <img class="login-logo-official" src="jb3d-logo-transparente.png" alt="Logotipo JB3D">
       <span class="kicker">JB3D CATALOG STUDIO</span>
-      <h1>Seu catálogo,<br><em>sob controle.</em></h1>
-      <p>Versão de demonstração: edite produtos e publique localmente neste dispositivo.</p>
-      <label><span>Token administrativo</span><input id="loginToken" type="password" autocomplete="current-password" placeholder="Cole o ADMIN_TOKEN"></label>
-      <label class="check"><input id="rememberToken" type="checkbox" checked><span>Lembrar somente neste dispositivo</span></label>
-      <button type="submit">Entrar no Studio <span>↗</span></button>
-      <small>O token não é incluído no catálogo público.</small>
+      <h1>Catálogo, produtos e Shopee<br><em>em uma única central.</em></h1>
+      <p>Conecte a central ao Cloudflare Worker. Sem API configurada, ela pode funcionar em modo local para testes.</p>
+      <label><span>URL da API</span><input id="loginApiUrl" type="url" placeholder="https://jb3d-catalog-api.seu-usuario.workers.dev"></label>
+      <label><span>Token administrativo</span><input id="loginToken" type="password" autocomplete="current-password" placeholder="ADMIN_TOKEN"></label>
+      <label class="check"><input id="rememberToken" type="checkbox" checked><span>Lembrar neste dispositivo</span></label>
+      <button type="submit">Conectar à central <span>↗</span></button>
+      <button class="login-local" id="localModeButton" type="button">Abrir em modo local</button>
+      <small>Os tokens ficam somente no navegador e nunca aparecem no catálogo público.</small>
     </form>
-  </div>
+  </section>
 
-  <div class="admin-shell" id="adminShell">
-    <aside class="sidebar">
-      <a class="studio-brand" href="admin.html"><span>JB</span><div><strong>Catalog Studio</strong><small>Gerador JB3D</small></div></a>
+  <div class="admin-shell" id="adminShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="studio-brand" href="admin.html"><span class="studio-logo"><img src="jb3d-logo-transparente.png" alt=""></span><div><strong>Catalog Studio</strong><small>Central JB3D</small></div></a>
       <nav>
         <button class="active" data-view="products"><span>▦</span>Produtos</button>
+        <button data-view="imports"><span>↙</span>Recebidos <b class="nav-count" id="navImportCount">0</b></button>
+        <button data-view="categories"><span>◇</span>Categorias</button>
         <button data-view="brand"><span>✦</span>Identidade</button>
-        <button data-view="extension"><span>↗</span>Extensão Shopee</button>
+        <button data-view="integration"><span>⌁</span>Integração</button>
         <button data-view="backups"><span>↶</span>Histórico</button>
       </nav>
       <div class="sidebar-bottom">
         <a href="index.html" target="_blank"><span>◫</span>Ver catálogo</a>
-        <button id="logoutButton"><span>⌁</span>Sair</button>
+        <button id="logoutButton"><span>⇥</span>Sair</button>
       </div>
     </aside>
 
     <header class="admin-topbar">
-      <button class="mobile-menu" id="mobileMenu">☰</button>
+      <button class="mobile-menu" id="mobileMenu" type="button">☰</button>
       <div><span id="viewKicker">CATÁLOGO</span><h1 id="viewTitle">Produtos</h1></div>
-      <div class="publish-zone"><span class="sync-status" id="syncStatus"><i></i>Sincronizado</span><button class="publish-button" id="publishButton">Publicar nesta prévia <span>↗</span></button></div>
+      <div class="publish-zone"><span class="sync-status" id="syncStatus"><i></i><span>Sincronizado</span></span><button class="publish-button" id="publishButton" type="button">Publicar catálogo <span>↗</span></button></div>
     </header>
 
     <main class="admin-main">
       <section class="admin-view active" id="view-products">
         <div class="metric-grid">
-          <article><span>Produtos ativos</span><strong id="metricProducts">0</strong><small>no catálogo público</small></article>
-          <article><span>Destaques</span><strong id="metricFeatured">0</strong><small>na primeira posição</small></article>
-          <article><span>Categorias</span><strong id="metricCategories">0</strong><small>coleções organizadas</small></article>
-          <article class="metric-accent"><span>Última atualização</span><strong id="metricUpdated">—</strong><small>salvo no navegador</small></article>
+          <article><span>Produtos publicados</span><strong id="metricProducts">0</strong><small>visíveis no catálogo</small></article>
+          <article><span>Recebidos da Shopee</span><strong id="metricImports">0</strong><small>aguardando revisão</small></article>
+          <article><span>Categorias</span><strong id="metricCategories">0</strong><small>coleções configuradas</small></article>
+          <article class="metric-accent"><span>Última publicação</span><strong id="metricUpdated">—</strong><small id="metricMode">Cloudflare</small></article>
         </div>
-        <div class="import-inbox" id="importInbox" hidden>
-          <div class="inbox-icon">↙</div>
-          <div><span>RECEBIDOS DA EXTENSÃO</span><strong><b id="pendingImportCount">0</b> produtos aguardando revisão</strong><small id="pendingImportPreview"></small></div>
-          <button id="acceptImportsButton">Adicionar ao rascunho <span>→</span></button>
-        </div>
+
         <div class="content-card">
           <div class="card-head products-head">
             <div><span>GERENCIAMENTO</span><h2>Produtos do catálogo</h2></div>
             <div class="head-actions">
               <label class="admin-search"><span>⌕</span><input id="productSearch" placeholder="Buscar produto"></label>
-              <button class="secondary-button" id="exportJsonButton">Exportar JSON</button><button class="secondary-button" id="importJsonButton">Importar JSON</button>
-              <button class="primary-button" id="newProductButton">+ Novo produto</button>
+              <button class="secondary-button" id="exportJsonButton" type="button">Exportar JSON</button>
+              <button class="secondary-button" id="importJsonButton" type="button">Importar JSON</button>
+              <button class="primary-button" id="newProductButton" type="button">+ Novo produto</button>
             </div>
           </div>
           <input id="jsonFileInput" type="file" accept="application/json" hidden>
+          <div class="category-filter" id="productCategoryFilter"></div>
           <div class="product-admin-list" id="productAdminList"></div>
+        </div>
+      </section>
+
+      <section class="admin-view" id="view-imports">
+        <div class="content-card import-management">
+          <div class="card-head products-head">
+            <div><span>FILA DE REVISÃO</span><h2>Anúncios recebidos da Shopee</h2><p>Nada entra no catálogo sem sua escolha. Selecione, defina a categoria e adicione ao rascunho.</p></div>
+            <div class="head-actions"><button class="secondary-button" id="refreshImports" type="button">Atualizar</button><button class="danger-button" id="discardImports" type="button">Descartar selecionados</button><button class="primary-button" id="acceptImports" type="button">Adicionar selecionados</button></div>
+          </div>
+          <div class="import-toolbar"><label class="check"><input id="selectAllImports" type="checkbox"><span>Selecionar todos</span></label><span id="selectedImportCount">0 selecionados</span></div>
+          <div class="import-review-grid" id="importReviewGrid"></div>
+          <div class="admin-empty" id="importsEmpty" hidden><span>✓</span><h3>Fila vazia</h3><p>Os produtos enviados pela extensão aparecerão aqui.</p></div>
+        </div>
+      </section>
+
+      <section class="admin-view" id="view-categories">
+        <div class="content-card">
+          <div class="card-head products-head"><div><span>ORGANIZAÇÃO</span><h2>Categorias do catálogo</h2><p>Edite nome, símbolo, cores e atmosfera de cada coleção.</p></div><button class="primary-button" id="newCategoryButton" type="button">+ Nova categoria</button></div>
+          <div class="category-editor-grid" id="categoryEditorGrid"></div>
         </div>
       </section>
 
@@ -76,16 +97,18 @@
           <form class="content-card form-card" id="brandForm">
             <div class="card-head"><div><span>IDENTIDADE</span><h2>Marca e apresentação</h2></div></div>
             <div class="form-grid two">
-              <label><span>Nome da marca</span><input name="name"></label>
+              <label><span>Nome interno da marca</span><input name="name"></label>
               <label><span>Assinatura curta</span><input name="tagline"></label>
               <label class="full"><span>Descrição do catálogo</span><textarea name="description" rows="3"></textarea></label>
               <label><span>WhatsApp com DDI</span><input name="whatsapp" inputmode="numeric"></label>
               <label><span>Instagram</span><input name="instagram"></label>
+              <label class="full"><span>Link do Instagram</span><input name="instagramUrl" type="url"></label>
+              <label class="full"><span>Link da loja Shopee</span><input name="shopeeStoreUrl" type="url"></label>
               <label><span>Localização</span><input name="location"></label>
               <label><span>Texto de envio</span><input name="shippingText"></label>
             </div>
             <div class="form-divider"></div>
-            <div class="card-subhead"><h3>Capa principal</h3><p>Texto exibido antes dos produtos.</p></div>
+            <div class="card-subhead"><h3>Página inicial</h3><p>Textos apresentados antes das categorias.</p></div>
             <div class="form-grid two">
               <label><span>Chamada superior</span><input name="heroEyebrow"></label>
               <label><span>Botão principal</span><input name="primaryCta"></label>
@@ -93,47 +116,48 @@
               <label class="full"><span>Subtítulo</span><textarea name="heroSubtitle" rows="3"></textarea></label>
               <label class="full"><span>Selos — separados por vírgula</span><input name="heroBadges"></label>
             </div>
-            <div class="form-divider"></div>
-            <div class="card-subhead"><h3>Tema visual</h3><p>As alterações aparecem na prévia imediatamente.</p></div>
-            <div class="form-grid three">
-              <label><span>Cor principal</span><input name="accent" type="color"></label>
-              <label><span>Cor secundária</span><input name="accent2" type="color"></label>
-              <label><span>Fundo</span><input name="surface" type="color"></label>
-            </div>
-            <button class="primary-button form-save" type="submit">Aplicar no rascunho</button>
+            <button class="primary-button form-save" type="submit">Salvar identidade</button>
           </form>
           <div class="preview-column">
-            <div class="preview-title"><span>PRÉVIA AO VIVO</span><button id="refreshPreview">Atualizar</button></div>
-            <div class="phone-frame"><div class="phone-island"></div><iframe id="catalogPreview" src="index.html"></iframe></div>
+            <div class="preview-title"><span>PRÉVIA AO VIVO</span><button id="refreshPreview" type="button">Atualizar</button></div>
+            <div class="phone-frame"><div class="phone-island"></div><iframe id="catalogPreview" src="index.html?preview=1"></iframe></div>
           </div>
         </div>
       </section>
 
-      <section class="admin-view" id="view-extension">
+      <section class="admin-view" id="view-integration">
         <div class="extension-hero content-card">
-          <div class="extension-icon">S</div>
-          <div><span>IMPORTAÇÃO AUTOMÁTICA</span><h2>Shopee → Catálogo JB3D</h2><p>A integração Shopee está prevista para a versão Cloudflare. Nesta prévia do GitHub Pages, o gerador trabalha localmente no navegador.</p></div>
-          <div class="flow"><b>Shopee</b><i>→</i><b>Extensão</b><i>→</i><b>salvo no navegador</b><i>→</i><b>Catálogo</b></div>
+          <img class="extension-brand-logo" src="jb3d-logo-transparente.png" alt="">
+          <div><span>SINCRONIZAÇÃO DIRETA</span><h2>Shopee → Fila de revisão → Catálogo</h2><p>A extensão envia os anúncios ativos para esta central. Você escolhe quais entram, em qual categoria e quando serão publicados.</p></div>
+          <div class="flow"><b>Shopee</b><i>→</i><b>Extensão</b><i>→</i><b>Revisão</b><i>→</i><b>Publicação</b></div>
         </div>
         <div class="extension-grid">
-          <div class="content-card form-card">
-            <div class="card-head"><div><span>CONFIGURAÇÃO</span><h2>Dados para a extensão</h2></div></div>
+          <form class="content-card form-card" id="integrationForm">
+            <div class="card-head"><div><span>CONEXÃO</span><h2>Cloudflare Worker</h2></div></div>
             <div class="form-grid">
-              <label><span>URL do gerador</span><div class="copy-field"><input id="extensionUrl" readonly><button data-copy="#extensionUrl">Copiar</button></div></label>
-              <label><span>Token de importação</span><div class="copy-field"><input id="importToken" type="password" placeholder="Cole o IMPORT_TOKEN"><button id="saveImportToken">Salvar</button></div></label>
+              <label><span>URL da API</span><input id="integrationApiUrl" name="apiUrl" type="url"></label>
+              <label><span>Token administrativo</span><input id="integrationAdminToken" name="adminToken" type="password"></label>
+              <label><span>Token da extensão</span><input id="integrationImportToken" name="importToken" type="password" placeholder="IMPORT_TOKEN"></label>
+              <label><span>URL pública do catálogo</span><input id="integrationCatalogUrl" name="catalogUrl" type="url" placeholder="https://seu-catalogo.pages.dev"></label>
             </div>
-            <div class="notice"><span>!</span><p>Use um <strong>IMPORT_TOKEN</strong> diferente do token administrativo. A extensão precisa apenas adicionar e atualizar produtos.</p></div>
-          </div>
+            <div class="integration-actions"><button class="secondary-button" id="testConnection" type="button">Testar conexão</button><button class="primary-button" type="submit">Salvar configuração</button></div>
+            <div class="connection-result" id="connectionResult"><i></i><span>Aguardando teste</span></div>
+          </form>
           <div class="content-card steps-card">
-            <div class="card-head"><div><span>FLUXO</span><h2>Como usar</h2></div></div>
-            <ol><li><b>1</b><span>Instale a pasta <code>browser-extension</code> como extensão descompactada.</span></li><li><b>2</b><span>Cole a URL e o token no popup da extensão.</span></li><li><b>3</b><span>Abra um anúncio ou listagem no Shopee Seller e capture.</span></li><li><b>4</b><span>Revise o produto aqui e publique quando desejar.</span></li></ol>
+            <div class="card-head"><div><span>EXTENSÃO</span><h2>Dados para configurar</h2></div></div>
+            <div class="copy-stack">
+              <label><span>API</span><div class="copy-field"><input id="extensionApiValue" readonly><button data-copy="#extensionApiValue" type="button">Copiar</button></div></label>
+              <label><span>Token de importação</span><div class="copy-field"><input id="extensionTokenValue" readonly type="password"><button data-copy="#extensionTokenValue" type="button">Copiar</button></div></label>
+              <label><span>Central</span><div class="copy-field"><input id="extensionCentralValue" readonly><button data-copy="#extensionCentralValue" type="button">Copiar</button></div></label>
+            </div>
+            <ol><li><b>1</b><span>Instale a extensão descompactada no Chrome.</span></li><li><b>2</b><span>Cole API, token e URL da central.</span></li><li><b>3</b><span>Abra “Meus Produtos” no Shopee Seller e capture os anúncios ativos.</span></li><li><b>4</b><span>Revise tudo na aba Recebidos antes de publicar.</span></li></ol>
           </div>
         </div>
       </section>
 
       <section class="admin-view" id="view-backups">
         <div class="content-card">
-          <div class="card-head"><div><span>SEGURANÇA</span><h2>Histórico de publicações</h2><p>Cada publicação local preserva uma versão anterior neste navegador.</p></div><button class="secondary-button" id="refreshBackups">Atualizar histórico</button></div>
+          <div class="card-head"><div><span>SEGURANÇA</span><h2>Histórico de publicações</h2><p>O Worker mantém cópias das versões anteriores do catálogo.</p></div><button class="secondary-button" id="refreshBackups" type="button">Atualizar histórico</button></div>
           <div class="backup-list" id="backupList"></div>
         </div>
       </section>
@@ -149,25 +173,46 @@
           <label class="full"><span>Título</span><input name="title" required></label>
           <label><span>Categoria</span><select name="category" id="productCategory"></select></label>
           <label><span>Selo de destaque</span><input name="badge" placeholder="Mais vendido"></label>
-          <label><span>Preço base</span><input name="price" type="number" min="0" step="0.01"></label>
-          <label><span>Preço anterior</span><input name="compareAtPrice" type="number" min="0" step="0.01"></label>
           <label class="full"><span>Resumo curto</span><textarea name="shortDescription" rows="2"></textarea></label>
           <label class="full"><span>Descrição completa</span><textarea name="description" rows="5"></textarea></label>
-          <label class="full"><span>URLs das imagens — uma por linha</span><textarea name="images" rows="5" placeholder="https://down-br.img.susercontent.com/..."></textarea><small>As imagens continuam hospedadas na Shopee.</small></label>
-          <label class="full"><span>Variações — Nome | Preço | Detalhes</span><textarea name="variants" rows="5" placeholder="Normal | 39,90 | Caixa + 2 chaveiros"></textarea></label>
+          <label class="full"><span>URLs das imagens — uma por linha</span><textarea name="images" rows="5" placeholder="https://down-br.img.susercontent.com/..."></textarea><small>As fotos continuam hospedadas na Shopee.</small></label>
+          <label class="full"><span>Variações — Nome | Detalhes</span><textarea name="variants" rows="5" placeholder="Premium | Caixa, palha, LED e chaveiros magnéticos"></textarea></label>
           <label><span>Tags — separadas por vírgula</span><input name="tags"></label>
           <label><span>Detalhes — separados por ;</span><input name="specs"></label>
           <label class="full"><span>URL original do anúncio</span><input name="sourceUrl" type="url"></label>
           <label><span>ID da Shopee</span><input name="sourceId"></label>
           <label><span>Ordem</span><input name="order" type="number" min="0"></label>
         </div>
-        <div class="toggle-row"><label><input name="active" type="checkbox"><span><b>Produto ativo</b><small>Visível no catálogo</small></span></label><label><input name="featured" type="checkbox"><span><b>Produto em destaque</b><small>Prioridade na ordenação</small></span></label></div>
+        <div class="toggle-row"><label><input name="active" type="checkbox"><span><b>Produto ativo</b><small>Visível após publicar</small></span></label><label><input name="featured" type="checkbox"><span><b>Produto em destaque</b><small>Prioridade na ordenação</small></span></label></div>
       </div>
       <div class="dialog-footer"><button type="button" class="danger-button" id="deleteProductButton">Excluir</button><div><button type="button" class="secondary-button" id="cancelProductButton">Cancelar</button><button type="submit" class="primary-button">Salvar produto</button></div></div>
     </form>
   </dialog>
 
+  <dialog class="editor-dialog category-dialog" id="categoryDialog">
+    <form method="dialog" id="categoryForm">
+      <div class="dialog-head"><div><span>EDITOR DE CATEGORIA</span><h2 id="categoryDialogTitle">Nova categoria</h2></div><button type="button" id="closeCategoryDialog">×</button></div>
+      <div class="dialog-scroll">
+        <input name="originalId" type="hidden">
+        <div class="form-grid two">
+          <label><span>ID interno</span><input name="id" required placeholder="romanticos"></label>
+          <label><span>Nome</span><input name="name" required placeholder="Romântico"></label>
+          <label><span>Símbolo</span><input name="icon" maxlength="4" placeholder="♡"></label>
+          <label><span>Nome curto</span><input name="short" placeholder="Romântico"></label>
+          <label class="full"><span>Descrição da coleção</span><textarea name="description" rows="3"></textarea></label>
+          <label class="full"><span>Texto do card inicial</span><textarea name="card" rows="2"></textarea></label>
+          <label><span>Cor principal</span><input name="color1" type="color"></label>
+          <label><span>Cor secundária</span><input name="color2" type="color"></label>
+          <label><span>Fundo</span><input name="bg" type="color"></label>
+          <label><span>Ordem</span><input name="order" type="number" min="0"></label>
+        </div>
+      </div>
+      <div class="dialog-footer"><button type="button" class="danger-button" id="deleteCategoryButton">Excluir categoria</button><div><button type="button" class="secondary-button" id="cancelCategoryButton">Cancelar</button><button type="submit" class="primary-button">Salvar categoria</button></div></div>
+    </form>
+  </dialog>
+
   <div class="toast" id="adminToast"></div>
+  <script src="config.js"></script>
   <script src="catalog.demo.js"></script>
   <script type="module" src="admin.js"></script>
 </body>

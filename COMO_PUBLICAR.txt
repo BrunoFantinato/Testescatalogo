@@ -1,23 +1,15 @@
-JB3D — UPLOAD FÁCIL, SEM SUBPASTAS
+PUBLICAÇÃO RÁPIDA JB3D
 
-Este pacote não possui nenhuma pasta interna.
-As 36 imagens demonstrativas estão incorporadas no arquivo catalog.demo.js.
+SITE:
+1. Envie todos os arquivos desta pasta para a raiz do GitHub ou Cloudflare Pages.
+2. Publique o Cloudflare Worker usando cloudflare-worker.js.
+3. Configure o KV como CATALOG_KV.
+4. Crie ADMIN_TOKEN e IMPORT_TOKEN como secrets.
+5. Coloque a URL do Worker dentro de config.js.
+6. Abra admin.html, conecte e publique o catálogo.
 
-ENVIE TODOS ESTES ARQUIVOS JUNTOS PARA A RAIZ DO REPOSITÓRIO.
-Não crie pasta admin, assets, data ou images.
-
-PUBLICAR PELO CELULAR
-1. Extraia o ZIP no celular.
-2. Abra seu repositório no GitHub.
-3. Toque em Add file > Upload files.
-4. Selecione todos os arquivos extraídos.
-5. Confirme em Commit changes.
-6. Abra Settings > Pages.
-7. Em Source, selecione Deploy from a branch.
-8. Selecione main e /(root), depois Save.
-
-LINKS
-Catálogo: https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/
-Gerador: https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/admin.html
-
-O gerador desta demonstração salva no navegador. O catálogo inclui busca, favoritos, produtos, efeitos e imagens incorporadas.
+EXTENSÃO:
+1. Extraia o ZIP da extensão no computador.
+2. Abra chrome://extensions e ative Modo do desenvolvedor.
+3. Carregue a pasta sem compactação.
+4. Configure API, IMPORT_TOKEN e URL da central.

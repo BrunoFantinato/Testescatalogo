@@ -1,0 +1,10 @@
+name = "jb3d-catalog-api"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-07-21"
+
+[[kv_namespaces]]
+binding = "CATALOG_KV"
+id = "COLE_AQUI_O_ID_DO_KV"
+
+[vars]
+ALLOWED_ORIGINS = "https://SEU-USUARIO.github.io,https://SEU-PROJETO.pages.dev"

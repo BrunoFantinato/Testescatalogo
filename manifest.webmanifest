@@ -1,13 +1,13 @@
 {
   "name": "JB3D — Catálogo Premium",
   "short_name": "JB3D",
-  "description": "Catálogo digital mobile de presentes criativos JB3D.",
+  "description": "Catálogo premium mobile de presentes criativos JB3D.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0b0b10",
-  "theme_color": "#0b0b10",
+  "background_color": "#031326",
+  "theme_color": "#031326",
   "icons": [
     {
       "src": "icon-192.png",
@@ -21,5 +21,9 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
   ]
 }
