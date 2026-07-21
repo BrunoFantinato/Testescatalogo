@@ -1,0 +1,3 @@
+name = "jb3d-catalogo-premium"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-07-20"

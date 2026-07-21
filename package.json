@@ -1,0 +1,17 @@
+{
+  "name": "jb3d-catalogo-premium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catálogo mobile premium, gerador e importador Shopee para Cloudflare Pages.",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy",
+    "build": "node scripts/check.mjs",
+    "check": "node scripts/check.mjs",
+    "test:api": "node tests/api-smoke.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.25.0"
+  },
+  "type": "module"
+}
