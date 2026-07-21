@@ -1,0 +1,23 @@
+JB3D — UPLOAD FÁCIL, SEM SUBPASTAS
+
+Este pacote não possui nenhuma pasta interna.
+As 36 imagens demonstrativas estão incorporadas no arquivo catalog.demo.js.
+
+ENVIE TODOS ESTES ARQUIVOS JUNTOS PARA A RAIZ DO REPOSITÓRIO.
+Não crie pasta admin, assets, data ou images.
+
+PUBLICAR PELO CELULAR
+1. Extraia o ZIP no celular.
+2. Abra seu repositório no GitHub.
+3. Toque em Add file > Upload files.
+4. Selecione todos os arquivos extraídos.
+5. Confirme em Commit changes.
+6. Abra Settings > Pages.
+7. Em Source, selecione Deploy from a branch.
+8. Selecione main e /(root), depois Save.
+
+LINKS
+Catálogo: https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/
+Gerador: https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/admin.html
+
+O gerador desta demonstração salva no navegador. O catálogo inclui busca, favoritos, produtos, efeitos e imagens incorporadas.

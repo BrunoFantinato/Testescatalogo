@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b10">
+  <meta name="description" content="Catálogo digital JB3D — presentes criativos feitos para emocionar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JB3D — Presentes que viram memória">
+  <meta property="og:description" content="Explore presentes criativos, kits especiais e peças exclusivas.">
+  <title>JB3D — Catálogo Premium</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://down-br.img.susercontent.com" crossorigin>
+  <link rel="stylesheet" href="catalog.css">
+</head>
+<body class="intro-locked">
+  <div class="intro-screen" id="introScreen">
+    <div class="intro-backdrop"></div>
+    <div class="intro-content">
+      <div class="intro-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="intro-brand">
+        <span class="brand-mark">JB</span>
+        <span class="intro-brand-copy"><strong>JB3D</strong><small>CATÁLOGO PREMIUM</small></span>
+      </div>
+      <p class="intro-kicker">PRESENTES QUE VIRAM MEMÓRIA</p>
+      <h1>Presentes que começam com impacto.</h1>
+      <p class="intro-text">Descubra peças criativas em uma experiência imersiva, fluida e pensada especialmente para o celular.</p>
+      <button class="primary-button intro-enter" id="enterCatalog">Entrar no catálogo <span class="button-arrow">↘</span></button>
+    </div>
+  </div>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top" aria-label="JB3D, início">
+      <span class="brand-mark" id="brandMark">JB</span>
+      <span class="brand-copy"><strong id="brandName">JB3D</strong><small id="brandTagline">Presentes que viram memória</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-button" id="searchButton" aria-label="Pesquisar produtos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3m2.3-5.2a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg>
+      </button>
+      <button class="icon-button favorite-trigger" id="favoritesButton" aria-label="Ver favoritos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+        <span id="favoriteCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-pad" aria-labelledby="heroTitle">
+      <div class="hero-orbit orbit-one"></div>
+      <div class="hero-orbit orbit-two"></div>
+      <div class="hero-grid">
+        <div class="hero-content reveal">
+          <span class="eyebrow" id="heroEyebrow">CATÁLOGO 2026</span>
+          <h1 id="heroTitle">Pequenos presentes.<br><em>Grandes histórias.</em></h1>
+          <p id="heroSubtitle">Escolha o presente perfeito e fale conosco para personalizar.</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="exploreButton"><span id="primaryCta">Ver presentes</span><span class="button-arrow">↘</span></button>
+            <a class="ghost-button" id="heroWhatsapp" href="#" target="_blank" rel="noopener"><span id="secondaryCta">Falar no WhatsApp</span></a>
+          </div>
+          <div class="hero-badges" id="heroBadges"></div>
+        </div>
+        <div class="hero-showcase reveal delay-1" aria-hidden="true">
+          <div class="showcase-card showcase-main">
+            <div class="showcase-shine"></div>
+            <span>FEITO PARA</span>
+            <strong>emocionar.</strong>
+            <div class="showcase-object"><i></i><b>♡</b></div>
+          </div>
+          <div class="floating-note note-one"><span>✦</span><b>Produção própria</b><small>Detalhes que fazem diferença</small></div>
+          <div class="floating-note note-two"><span>24h</span><b>Envio rápido</b><small>Após confirmação</small></div>
+        </div>
+      </div>
+      <div class="scroll-indicator"><span></span>DESCUBRA</div>
+    </section>
+
+    <section class="marquee" aria-label="Diferenciais">
+      <div class="marquee-track">
+        <span>IMPRESSÃO 3D PREMIUM</span><i>✦</i><span>CAIXAS EM MDF</span><i>✦</i><span>PRONTO PARA PRESENTEAR</span><i>✦</i><span>PERSONALIZAÇÃO</span><i>✦</i>
+        <span>IMPRESSÃO 3D PREMIUM</span><i>✦</i><span>CAIXAS EM MDF</span><i>✦</i><span>PRONTO PARA PRESENTEAR</span><i>✦</i><span>PERSONALIZAÇÃO</span><i>✦</i>
+      </div>
+    </section>
+
+    <section class="catalog-section section-pad" id="catalogo">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">COLEÇÃO</span><h2>Encontre o presente<br><em>que combina com a história.</em></h2></div>
+        <p id="catalogDescription">Explore por ocasião, sentimento ou estilo. Cada item pode ganhar um toque pessoal.</p>
+      </div>
+
+      <div class="category-rail-wrap reveal">
+        <div class="category-rail" id="categoryRail" role="tablist" aria-label="Categorias"></div>
+      </div>
+
+      <div class="catalog-toolbar reveal">
+        <p><strong id="resultCount">0</strong> presentes encontrados</p>
+        <button class="sort-button" id="sortButton">Ordenar <span>↕</span></button>
+      </div>
+
+      <div class="skeleton-grid" id="skeletonGrid" aria-hidden="true">
+        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span>⌕</span><h3>Nenhum presente encontrado</h3><p>Tente outra palavra ou escolha uma categoria diferente.</p><button class="ghost-button" id="clearFilters">Limpar filtros</button>
+      </div>
+    </section>
+
+    <section class="story-section section-pad">
+      <div class="story-card reveal">
+        <div class="story-number">01</div>
+        <div class="story-copy"><span class="eyebrow">POR TRÁS DE CADA PEÇA</span><h2>Design, tecnologia<br>e <em>cuidado humano.</em></h2><p>Da modelagem à embalagem, cada etapa acontece dentro da JB3D. Isso nos permite controlar o acabamento, criar variações e preparar presentes com identidade.</p></div>
+        <div class="story-stats"><div><strong>3D</strong><span>Produção própria</span></div><div><strong>24h</strong><span>Envio rápido</span></div><div><strong>∞</strong><span>Possibilidades</span></div></div>
+      </div>
+    </section>
+
+    <section class="cta-section section-pad">
+      <div class="cta-card reveal">
+        <div class="cta-glow"></div>
+        <span class="eyebrow">FALE COM A JB3D</span>
+        <h2>Encontrou o presente?<br><em>Vamos tornar único.</em></h2>
+        <p>Envie o produto pelo WhatsApp e consulte frases, cores e disponibilidade.</p>
+        <a class="primary-button light" id="footerWhatsapp" href="#" target="_blank" rel="noopener">Abrir WhatsApp <span class="button-arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer section-pad">
+    <div class="footer-brand"><span class="brand-mark">JB</span><div><strong>JB3D</strong><p>Presentes criativos produzidos em Paulínia, SP.</p></div></div>
+    <div class="footer-meta"><span id="footerInstagram">@jb3d.oficial</span><span id="footerLocation">Paulínia • SP</span><span id="updatedAt"></span><button class="footer-install" id="installAppButton" hidden>Instalar app</button><a class="footer-studio" href="admin.html">Abrir gerador</a></div>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Navegação principal">
+    <a href="#top" class="active"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></a>
+    <a href="#catalogo"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Catálogo</span></a>
+    <button id="mobileSearch"><svg viewBox="0 0 24 24"><path d="m21 21-4.3-4.3m2.3-5.2a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg><span>Buscar</span></button>
+    <button id="mobileFavorites"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span>Favoritos</span></button>
+  </nav>
+
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="search-panel">
+      <div class="search-head"><span>Pesquisar no catálogo</span><button class="icon-button" id="closeSearch" aria-label="Fechar">×</button></div>
+      <label class="search-field"><svg viewBox="0 0 24 24"><path d="m21 21-4.3-4.3m2.3-5.2a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg><input id="searchInput" type="search" placeholder="Ex.: presente para amiga" autocomplete="off"></label>
+      <div class="quick-search"><span>Sugestões</span><button data-search="casal">Casal</button><button data-search="amiga">Melhor amiga</button><button data-search="religioso">Religioso</button><button data-search="decoração">Decoração</button></div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div class="sort-sheet sheet" id="sortSheet" hidden>
+    <button class="sheet-backdrop" data-close-sheet aria-label="Fechar"></button>
+    <div class="sheet-panel"><div class="sheet-handle"></div><div class="sheet-title"><h3>Ordenar produtos</h3><button class="icon-button" data-close-sheet>×</button></div><div class="sort-options">
+      <button data-sort="featured" class="active">Destaques <span>✓</span></button>
+      <button data-sort="priceAsc">Menor preço <span>✓</span></button>
+      <button data-sort="priceDesc">Maior preço <span>✓</span></button>
+      <button data-sort="name">Nome A–Z <span>✓</span></button>
+    </div></div>
+  </div>
+
+  <div class="product-modal" id="productModal" hidden>
+    <button class="modal-backdrop" id="modalBackdrop" aria-label="Fechar produto"></button>
+    <article class="product-detail" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="detail-topbar"><button class="detail-close" id="closeProduct" aria-label="Fechar">←</button><div class="detail-actions"><button id="shareProduct" aria-label="Compartilhar"><svg viewBox="0 0 24 24"><path d="M18 8a3 3 0 1 0-2.8-4 3 3 0 0 0 .2 2L8.6 9.5a3 3 0 1 0 0 5l6.8 3.4a3 3 0 1 0 .8-1.7L9.4 12.8a3 3 0 0 0 0-1.6l6.8-3.4A3 3 0 0 0 18 8Z"/></svg></button><button id="favoriteProduct" aria-label="Favoritar"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button></div></div>
+      <div class="detail-scroll">
+        <div class="detail-gallery"><div class="gallery-track" id="galleryTrack"></div><div class="gallery-dots" id="galleryDots"></div></div>
+        <div class="detail-body">
+          <div class="detail-badge" id="modalBadge"></div>
+          <h2 id="modalTitle"></h2>
+          <p class="detail-short" id="modalShort"></p>
+          <div class="detail-price"><span>A partir de</span><strong id="modalPrice"></strong><del id="modalCompare"></del></div>
+          <div class="detail-section" id="variantSection"><div class="detail-section-head"><h3>Escolha uma versão</h3><span id="selectedVariantLabel"></span></div><div class="variant-list" id="variantList"></div></div>
+          <div class="detail-section"><h3>Sobre este presente</h3><p id="modalDescription"></p></div>
+          <div class="detail-section" id="specSection"><h3>Detalhes</h3><ul class="spec-list" id="specList"></ul></div>
+          <div class="shipping-card"><span>↗</span><div><strong id="shippingText">Envio rápido em até 24h úteis</strong><small>Prazo contado após a confirmação do pagamento.</small></div></div>
+        </div>
+      </div>
+      <div class="detail-cta"><div><span>Total</span><strong id="modalTotal"></strong></div><a id="productWhatsapp" href="#" target="_blank" rel="noopener">Quero este presente <span>↗</span></a></div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="catalog.demo.js"></script>
+  <script type="module" src="catalog.js"></script>
+</body>
+</html>
