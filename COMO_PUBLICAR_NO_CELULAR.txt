@@ -1,0 +1,17 @@
+JB3D — COMO PUBLICAR PELO CELULAR
+
+1. Descompacte o arquivo ZIP.
+2. Crie um repositório novo no GitHub.
+3. Envie os arquivos da pasta para a raiz do repositório.
+4. Entre em Settings > Pages.
+5. Em Source/Build and deployment, escolha GitHub Actions.
+6. Aguarde a ação “Publicar catálogo no GitHub Pages”.
+7. Abra o endereço informado pelo GitHub.
+
+CATÁLOGO:
+https://seu-usuario.github.io/nome-do-repositorio/
+
+GERADOR:
+https://seu-usuario.github.io/nome-do-repositorio/admin/
+
+As fotos atuais são demonstrativas.
